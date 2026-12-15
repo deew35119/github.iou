@@ -1,0 +1,85 @@
+﻿#transmission{
+ justify-content:space-between;gap:5vw;padding-inline:9vw;
+ background:radial-gradient(ellipse at 75% 34%,#24262b,transparent 52%),#0b0b0d;
+ font:11px/1.5 var(--mono);
+}
+.txInput{width:min(42%,480px)}
+.txInput h2{font-size:clamp(64px,8vw,132px);margin:24px 0 34px}
+.txInput form,.txSave{cursor:auto}
+.txInput label,.txInput legend{color:#b1b2b6;letter-spacing:.08em}
+.txInput input{
+ display:block;width:100%;padding:12px;margin:8px 0 25px;
+ border:1px solid #46484e;background:#111114;color:var(--ink);
+ font:16px var(--mono),"Malgun Gothic",sans-serif;user-select:text;border-radius:0;
+}
+.txInput input:focus{outline:1px solid var(--accent)}
+.txInput fieldset{padding:0;margin:0;min-width:0;border:0}
+.txInput legend{padding:0;margin-bottom:10px}
+.txTags{display:flex;gap:7px;flex-wrap:wrap}
+#transmission button{cursor:pointer;border:1px solid #505159;padding:10px 12px;touch-action:manipulation}
+.txTags button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#transmission button:hover{background:#bac4c8;color:var(--bg)}
+#transmission button:disabled{opacity:.6;cursor:wait}
+#transmission .txPrint{margin-top:24px;background:var(--accent);color:#111114;border-color:transparent;padding:14px 20px}
+#transmission .txPrint:hover{background:var(--ink)}
+.txUnit{width:min(48%,454px);align-self:flex-start;display:grid;justify-items:center;margin-block:auto;min-height:min(650px,75svh);align-content:start}
+.txMachine{position:relative;z-index:1;width:100%;padding:13px 16px 10px;background:linear-gradient(#37383d,#1b1c20 75%,#121215);border:1px solid #575960;box-shadow:0 7px 18px #0009}
+.txLine{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.txMachine .txLine span:last-child{color:var(--accent)}
+.txSlot{height:12px;background:#020203;border-bottom:1px solid #686971;box-shadow:inset 0 2px 5px #000;margin-top:12px}
+.txChute{position:relative;margin-top:-15px;width:83%;overflow:hidden;padding-top:0;filter:drop-shadow(3px 12px 12px #0006)}
+.txIdle{position:relative;margin:0;background:#121316;border:1px solid #47494e;padding:20px 9px 0}
+.txIdle img{width:100%;aspect-ratio:1;display:block;filter:contrast(1.06) brightness(.89);opacity:.95;user-select:none}
+.txIdle::after{content:"";position:absolute;inset:20px 9px 39px;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#090b1021 3px 4px),radial-gradient(ellipse at center,transparent 45%,#0c0d114d),#60759112}
+.txIdle figcaption{height:39px;border-top:1px dashed #62646a;display:flex;align-items:center;justify-content:space-between;color:#bbbfc6;font:11px "Space Mono",monospace;letter-spacing:.04em}
+.txPaper{
+ position:relative;width:100%;padding:40px 6% 22px;
+ background:#111114;color:#d4d4d8;border:1px solid #44454b;
+ font:11px/1.45 var(--mono),"Malgun Gothic",sans-serif;
+ animation:feed 1.15s cubic-bezier(.26,.14,.19,1) both;
+}
+@keyframes feed{0%{transform:translateY(-100%)}38%{transform:translateY(-54%)}42%{transform:translateY(-54%)}100%{transform:translateY(0)}}
+.txPaper .txLine b{font:400 clamp(19px,2.1vw,26px)/1 var(--display);letter-spacing:-.07em}
+.txPaper .txLine:first-child span{background:#d4d4d8;color:#111114;padding:3px 6px}
+.txStamp{border:3px double #bfc2b6;color:#bfc2b6;float:right;transform:rotate(-7deg);font:bold 11px var(--mono);padding:3px 5px;margin-top:19px}
+.txTime{margin-top:18px;font-size:10px}
+.txID{font-size:10px;color:#b4b6be}
+.txMeta{clear:both;display:grid;grid-template-columns:52px 1fr;border-block:1px dashed #8a8d93;padding:13px 0;gap:5px;margin:20px 0 24px}
+.txMeta dt{color:#a1a1a9}
+.txMeta dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}
+.txSignal,.txEnd{font-size:10px;letter-spacing:.04em}
+.txPaper blockquote{
+ font:800 clamp(24px,2.6vw,34px)/1.02 Syne,var(--display);
+ text-transform:uppercase;letter-spacing:-.055em;overflow-wrap:anywhere;
+ text-shadow:1px 0 #dddde04a;margin:12px 0 22px;transform:skewY(-2deg);
+}
+.txSource{padding:10px;background:#d4d4d8;color:#111114;text-transform:uppercase}
+.txSource strong{display:block;font:600 19px/1.1 var(--sans);letter-spacing:-.035em;margin:4px 0}
+.txWarning{margin:22px 0 10px;border-top:1px dashed #93959a;padding-top:14px;font-size:10px}
+.txBars{height:40px;display:flex;background:#d4d4d8;padding:3px 6px}
+.txBars span{flex:1}
+.txEnd{margin-top:8px;text-align:center}
+.xerox{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#transmission .txSave{margin-top:24px;cursor:pointer;color:var(--ink);background:#17171b}
+#transmission .txSave:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:1000px){
+ #transmission{padding-inline:5vw}
+ .txStamp{float:none;display:inline-block;margin:12px 0 0;transform:rotate(-4deg)}
+ .txTime{margin-top:10px}
+}
+@media(max-width:800px){
+ #transmission{gap:30px;align-items:center;justify-content:flex-start}
+ .txInput,.txUnit{width:min(100%,460px)}
+ .txInput h2{font-size:13vw;max-width:100%;margin:15px 0 22px}
+ .txInput h2 br{display:none}
+ .txUnit{align-self:center;min-height:0;margin:0}
+ .txChute{width:89%}
+ .txPaper{padding:36px 5% 18px}
+ .txTags{gap:5px}
+ #transmission .txTags button{padding:10px 8px}
+ .txInput input{margin-bottom:18px}
+ .txInput .next{margin-left:14px}
+ .txPaper blockquote{font-size:clamp(21px,6.3vw,30px)}
+}
+@media(prefers-reduced-motion:reduce){.txPaper{animation:none}}
+

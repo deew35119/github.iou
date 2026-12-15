@@ -1,0 +1,69 @@
+#discography .discPanel{background:#131316;overflow:hidden}
+#discography .frame2{inset:0 0 0 auto;width:55%;height:100%;margin:0;transform:none;border:0;opacity:.23;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000)}
+#discography .frame2 figcaption{display:none}
+#discography .frame2 img{filter:grayscale(.83) contrast(1.1);object-position:center}
+.playerLayout{
+ width:min(100%,1440px);margin:auto;display:grid;align-items:center;
+ grid-template-columns:45% minmax(0,1fr);gap:20px 5%;
+ grid-template-areas:"device meta" "device title" "device data" "device albums" "device next";
+ font:12px var(--mono);
+}
+.playerLayout>.meta{grid-area:meta}
+.playerLayout h2{grid-area:title;font-size:min(5.1vw,83px)}
+.device{grid-area:device;display:grid;justify-items:center;gap:14px}
+.portable{position:relative;width:min(100%,47svh,430px);container-type:inline-size;filter:drop-shadow(0 14px 18px #0009)}
+.chassis{width:100%;pointer-events:none}
+.discFace,.rotor,.rotor img,.reflection,.spindle{position:absolute;border-radius:50%}
+.discFace{left:12.6%;top:23.8%;width:74%;aspect-ratio:1;overflow:hidden;
+ background:conic-gradient(#788791,#d3f1ff,#fafafa,#9bbcb8,#e7dae3,#fff,#728193,#f7fbff,#c4dbd9,#9a98ab,#788791);
+ box-shadow:0 1px 2px #0008,inset 0 0 0 1px #e6eff1}
+.rotor{inset:2.2%;overflow:hidden;animation:spin 10s linear infinite;background:#33393e}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rotor img{inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .3s ease,transform .3s ease}
+.rotor img.loaded{opacity:1;transform:scale(1)}
+.reflection{inset:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 4%,#dcf6ff36 11%,#eff7ff65 13%,transparent 20% 42%,#e5fcfb38 52%,transparent 60% 69%,#bdeaff38 73%,transparent 81%);box-shadow:inset 0 0 8px #0005}
+.spindle{inset:35%;background:radial-gradient(circle,#121418 0 26%,#aab0b5 27%,#202329 29% 36%,#bacbd481 37% 55%,#f4ffffb5 56%,#30383d77 58%,#a4bac14d 68%,#e5efee 70%);border:1px solid #2228;box-shadow:0 0 0 2px #f3f5ff55}
+.spindle:before{content:"";position:absolute;inset:39%;border-radius:50%;background:conic-gradient(#555,#e2e4ea,#565a65,#c8cdda,#555)}
+.lcd{position:absolute;left:36%;top:89.3%;width:26.5%;height:6%;display:grid;place-items:center;color:#c3d3b9;font:3.6cqw var(--mono);pointer-events:none;white-space:pre}
+.hardware{position:absolute;width:8%;height:5%;transform:rotate(-26deg)}
+.hardware:hover{box-shadow:inset 0 0 0 1px #ffffff88;background:#fff2}
+.prevAlbum,.nextAlbum{left:84%;top:72%;height:6.4%;transform:rotate(27deg)}
+.nextAlbum{left:81%;top:78%}
+.spinOn{left:68%;top:83.3%}
+.spinOff{left:67%;top:89.7%}
+.spinToggle,.listenLink{color:var(--accent);font:11px var(--mono);padding:6px}
+.spinToggle:hover,.listenLink:hover{background:var(--ink);color:var(--bg)}
+.releaseInfo{grid-area:data}
+.releaseData{animation:resolveCover .3s ease}
+@keyframes resolveCover{from{opacity:.28;transform:translateY(3px)}to{opacity:1;transform:none}}
+.releaseData h3{font:400 clamp(16px,1.55vw,24px) var(--mono);letter-spacing:-.05em;margin:0 0 12px}
+.releaseData time{font:inherit;color:#aeb1b7}
+.cut{border-top:1px solid #ffffff30;padding:8px 0;display:flex;gap:20px}
+.cut i{color:#a4a8ac}
+.listenLink{display:inline-block;margin:4px 0 0 -6px}
+.albumRow{grid-area:albums;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:430px;touch-action:none;user-select:none}
+.albumRow button{display:grid;text-align:left;gap:6px;min-width:0;align-content:start;font:11px var(--mono);text-transform:uppercase;color:#abaeb3;touch-action:none}
+.albumRow img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(60%);opacity:.45;border:1px solid transparent;transition:opacity .2s}
+.albumRow button:hover img{opacity:.78}
+.albumRow button[aria-pressed=true] img{opacity:1;filter:none;border-color:#e4e4e7}
+.albumRow button[aria-pressed=true]{color:#e4e4e7}
+.albumRow button[aria-pressed=true] .flag{color:var(--accent)}
+.playerLayout .next{grid-area:next;justify-self:start;margin:0}
+@media(max-width:800px){
+ #discography .discPanel{padding-block:calc(var(--bar) + 22px) 30px}
+ .playerLayout{grid-template-columns:1fr;grid-template-areas:"meta" "title" "device" "data" "albums" "next";gap:14px;max-width:490px}
+ .playerLayout h2{font-size:min(10.7vw,58px)}
+ .portable{width:min(58vw,32svh,260px)}
+ .device{gap:3px}
+ .releaseData h3{margin:0 0 6px}
+ .cut{padding:5px 0}
+ .albumRow{gap:10px;max-width:100%}
+ .albumRow button{font-size:clamp(9px,2.6vw,11px)}
+ #discography .frame2{width:100%;opacity:.16;mask-image:linear-gradient(0deg,transparent,#000 60%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ .rotor img,.albumRow img{transition:none}
+ .releaseData{animation:none}
+}
+.releaseData h3 time{display:inline;margin:0}
+
